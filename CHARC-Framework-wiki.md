@@ -1,4 +1,4 @@
-Welcome to the **CHARC-Framework** wiki!
+## Welcome to the **CHARC-Framework** wiki!
 
 This repository contains MATLAB code to run the basic CHARC framework proposed in [1]. 
 
@@ -8,9 +8,11 @@ The _novelty search_ (NS) algorithm used to explore the behaviour space is relat
 
 This particular version of NS evolves over time using an adapted version of the _Microbial Genetic Algorithm_ (MGA). This features a steady-state population where individuals with lower fitness (novelty) are infected by individuals with greater novelty. 
 
-Throughout the search, the explored space is measured and recorded for the final quality measure.   
+Throughout the search, the explored space is measured and recorded for the final quality measure. The quality measure is designed to evaluate the substrates dynamical freedom (in terms of defined metrics), and thus its' ability to realise behaviourally unique reservoirs from the same substrate.
 
-A total of four tasks (NARMA-10, NARMA-30, Santa Fe Laser, Nonlinear Channel Equalisation) were used in the paper for the "learning level". These can be found in and applied using the script: _assessDBonTasks.m_
+A total of four tasks (NARMA-10, NARMA-30, Santa Fe Laser, Nonlinear Channel Equalisation) were used in the paper for the "evaluation level". These can be found in and applied using the script: _assessDBonTasks.m_
+
+Some basic scripts are also provided to learn the relationships between performance and properties/metrics (see /Support files/Prediction/). 
 
 ## **Characterising ESNs** (/Characterise quality/ESN)
 
@@ -26,8 +28,7 @@ At the beginning of the script, various hyperparameters are set for both the nov
 
 In this case study, a carbon nanotube/polymer mixture is characterised using NI DAQ cards interfacing with MATLAB.
 
-The novelty search process is functionally the same, however, several additional functions are required to perturb and collect states from the material.
-
+The novelty search process is functionally the same, however, several additional functions are required to perturb and collect states from the material. These can be found in the support folder.
 
 
 ---------------------------------------------------------------------------------------------------------------
