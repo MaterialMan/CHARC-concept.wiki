@@ -24,3 +24,32 @@ _config.sparseInputWeights = 0;              % define a sparse input layer_
 _config.restricedWeight = 0;                 % restrict weights between [0.2 0.4. 0.6 0.8 1]_
 _config.evolvedOutputStates = 0;             % sub-sample the reservoir states to produce output (is evolved)_
 _config.evolveOutputWeights = 0;             % evolve readout rather than train_
+
+
+
+_%% Evolutionary parameters_
+_config.numTests = 1;                        % num of runs_
+_config.popSize = 100;                       % large pop better_
+_config.totalGens = 2000;                    % num of gens_
+_config.mutRate = 0.1;                       % mutation rate_
+_config.deme_percent = 0.2;                  % speciation percentage_
+_config.deme = round(config.popSize*config.deme_percent);_
+_config.recRate = 0.5;                       % recombination rate_
+
+_%% Task parameters_
+_config.dataSet = 'autoencoder';                 % Task to evolve for_
+_[config.trainInputSequence,config.trainOutputSequence,config.valInputSequence,config.valOutputSequence,..._
+    _config.testInputSequence,config.testOutputSequence,config.nForgetPoints,config.errType,config.queueType] = selectDataset(config.dataSet);_
+
+_[config,figure3,figure4] = getDataSetInfo(config);_
+
+_%% general params_
+_config.genPrint = 10;                       % gens to display achive and database_
+_config.startTime = datestr(now, 'HH:MM:SS');_
+_figure1 =figure;_
+_config.saveGen = 1000;                        % save at gen = saveGen_
+_config.parallel = 1;                        % use parallel toolbox_
+_config.multiOffspring = 0;                  % multiple tournament selection and offspring in one cycle_
+_config.numSyncOffspring = config.deme;      % length of cycle/synchronisation step_
+_config.use_metric =[1 1 0];                 % metrics to use = [KR GR LE]_
+_config.record_metrics = 0;_
