@@ -9,9 +9,11 @@ General information about ESNs can be found on Jaeger's scholarpedia page [here]
 
 The example task we will look at is the Santa Fe time-series Competition Data (dataset A) which can be found in MATLABs Deep learning Toolbox [sample data sets](https://uk.mathworks.com/help/deeplearning/gs/deep-learning-toolbox-sample-data-sets.html).
 
+<br><br>
 <p align="center"> 
 <img src="ESN.png">
 </p>
+<br><br>
 
 ***
 
