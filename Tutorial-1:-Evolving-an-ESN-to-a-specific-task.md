@@ -21,7 +21,7 @@ The example task we will look at is the Santa Fe time-series Competition Data (d
 - Add the repository to the Matlab path.
 - Open the script CHARC-Framework/Evolve to Task/**EvolveSubstrateToTask.m** 
 
-<br><br>
+<br>
 <p align="center"> 
 <img src="AddtoPath.PNG">
 </p>
@@ -29,10 +29,11 @@ The example task we will look at is the Santa Fe time-series Competition Data (d
 
 ***
 
-## Step 2: Setup the reservoir
+## Step 2: Load the ESN reservoir
+
 When implementing a basic ESN we use the Reservoir of reservoirs (RoR) architecture. More details about RoR can be found in Tutorial $. 
 
-To set the type of reservoir we want to use, change "config.resType" to the string 'RoR'. The most basic RoR (consisting of only one reservoir) implements an basic ESN. To implement the ESN, set "maxMajorUnits=1" then decide the size of the network. For example, say 25 neurons, using "config.maxMinorUnits = 25":
+To set the type of reservoir we want to use, change `config.resType` to the string _'RoR'_. The most basic RoR (consisting of only one reservoir) implements a basic ESN. To do this, set `config.maxMajorUnits = 1` then decide the size of the network. For example, say 25 neurons, using `config.maxMinorUnits = 25`
 
 
 `config.resType = 'RoR';                     % type of network to evolve`
@@ -46,13 +47,13 @@ To set the type of reservoir we want to use, change "config.resType" to the stri
 `config.nsga2 = 0;                           % set to 1 if using the NSGA-II algorithm`
 
 
-The function `selectReservoirType()` collects and casts the relevant functions that will be needed to run the script. We don't need to worry about this at the moment as these are already defined for us. 
+The function `selectReservoirType()` collects and casts the relevant functions that will be needed to run the script. We don't need to worry about this at the moment as these are already defined for us.
 
-The last parameter here (`config.nsga2`) is linked to a different evolutionary algorithm which will be discussed in Tutorial $.
+The last parameter here `config.nsga2` is linked to a multi-objective evolutionary algorithm which will be discussed in Tutorial $.
 
 ***
 
-## Step 3: Define our reservoir
+## Step 3: Define the ESN network
 
 Next, we will set specific details for our network. In this example, we will implement an ESN with leaky neurons (LI-ESN) -- details on leaky ESNs can be found in the [practical guide to ESNs](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf) and [Jaeger's paper.](https://www.sciencedirect.com/science/article/pii/S089360800700041X) )
 
@@ -71,23 +72,36 @@ Next, we will set specific details for our network. In this example, we will imp
 
 `config.evolveOutputWeights = 0;              % evolve readout rather than train`
 
-The first parameter `config.leakOn` sets up our LI-ESN. The next parameter `config.AddInputStates` concatenates the inputs to the reservoir states, i.e. they are supplied and trained upon at the readout layer. This often improves performance as the readout has access to the original input data.
+The first parameter `config.leakOn` sets up our LI-ESN. The next parameter `config.AddInputStates` concatenates the inputs to the reservoir states, i.e. they are supplied and have weights assigned at the readout layer. This often improves performance as the readout has access to the original input data.
 
-The default training algorithm used in all my work is ridge regression with _Tikhonov regularization_. The parameter `config.regParam` relates to the default regularisation coefficient (Beta) used in the training process. A sufficiently low value will reduce the magnitude of the outputweights, thus reducing over-fitting of the weights.
+The default training algorithm used in all of my work is ridge regression with _Tikhonov regularization_. The parameter `config.regParam` relates to the default regularisation coefficient (Beta) used in the training process. A sufficiently low value will reduce the magnitude of the output weights, thus reducing over-fitting to the data.
 
-> Extra notes: During the validation step, Beta is actually cycled through values with different orders of magnitude and the best Beta is applied. This often makes `config.regParam` redundant.
+> Note: During the validation step, Beta is automatically picked. This often makes `config.regParam` redundant.
 
-The rest of the parameters can all be set to zero as they will not be used in this tutorial. However, little descriptions of each are given for those interested.
+The rest of the parameters are all set to zero as they will not be used in this tutorial. If you are interested, check out the little descriptions given for each in the code.
 
 ***
 
-## Step 4: Set the parameters for the Microbial Genetic Algorithm (M-GA)
+## Step 4: Setup the Microbial Genetic Algorithm (M-GA)
 
 The genetic algorithm used in this script is the Microbial GA. Details on the M-GA can be found in Harvey's [paper](http://users.sussex.ac.uk/~inmanh/MicrobialGA_ECAL2009.pdf). The M-GA is a powerful and simple _steady-state_ genetic algorithm that provides Elitism for free and speciation through the _deme_ parameter. It also works really well for distributed, asynchronous applications.
 
-It works using horizontal gene transfer where the weakest indivduals are not wiped from the population each generation, instead they are "infected" taking on the genetic makeup of the fitter indivduals.
+<br>
+<p align="center"> 
+<img src="M_GA.PNG">
+</p>
+<br><br>
 
-The following parameters define basic 
+It works using horizontal gene transfer where the weakest individuals are not wiped from the population after each generation, instead, they are "infected" taking on the genetic makeup of the fitter individuals.
+
+<br>
+<p align="center"> 
+<img src="tournGA.PNG">
+<img src="deme.PNG">
+</p>
+<br><br>
+
+The following parameters define the basic population size, the number of generations, recombination rate, mutation rate and deme size:
 
 `config.numTests = 1;                        % num of runs`
 
@@ -103,7 +117,10 @@ The following parameters define basic
 
 `config.recRate = 0.5;                       % recombination rate`
 
+
+
 ***
+
 
 %% Task parameters_
 config.dataSet = 'autoencoder';                 % Task to evolve for
