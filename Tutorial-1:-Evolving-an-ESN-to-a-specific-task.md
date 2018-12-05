@@ -181,7 +181,7 @@ First, it will evaluate the initial population.
 
 <br>
 <p align="center"> 
-<img src="laser_popEval.PNG" width="700">
+<img src="laser_popEval.PNG" width="1000">
 </p>
 <br>
 
@@ -189,13 +189,13 @@ Then, it will run through the generations until it reaches 1000 gens:
 
 <br>
 <p align="center"> 
-<img src="laser_100gens.PNG" width="700">
+<img src="laser_100gens.PNG" width="1000">
 </p>
 <br>
 
 <br>
 <p align="center"> 
-<img src="laser_1000gens.PNG" width="700">
+<img src="laser_1000gens.PNG" width="1000">
 </p>
 <br>
 
