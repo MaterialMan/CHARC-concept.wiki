@@ -88,7 +88,7 @@ The genetic algorithm used in this script is the Microbial GA. Details on the M-
 
 <br>
 <p align="center"> 
-<img src="M_GA.PNG">
+<img src="M_GA.png" width="200">
 </p>
 <br><br>
 
