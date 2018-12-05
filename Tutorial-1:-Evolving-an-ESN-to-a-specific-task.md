@@ -88,18 +88,26 @@ The genetic algorithm used in this script is the Microbial GA. Details on the M-
 
 <br>
 <p align="center"> 
-<img src="M_GA.png" width="200">
+<img src="M_GA.png" alt="Microbial GA" width="500">
 </p>
 <br><br>
 
 It works using horizontal gene transfer where the weakest individuals are not wiped from the population after each generation, instead, they are "infected" taking on the genetic makeup of the fitter individuals.
 
+The psuedo code for the tournament selection process is as follows: 
 <br>
 <p align="center"> 
-<img src="tournGA.PNG">
-<img src="deme.PNG">
+<img src="tournGA.PNG" width="500">
 </p>
-<br><br>
+<br>
+
+For the M-GA, the population is distributed geographically on a ring. The deme size parameter effectively defines the size of subpopulations, limiting selection and recombination.
+  
+<br>
+<p align="center"> 
+<img src="deme.PNG" width="500">
+</p>
+<br>
 
 The following parameters define the basic population size, the number of generations, recombination rate, mutation rate and deme size:
 
