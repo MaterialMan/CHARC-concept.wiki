@@ -1,55 +1,115 @@
-In this first tutorial, we will evolve a basic Echo State Network (ESN) to solve the _Santa Fe laser time-series_ prediction task.
 
-**Step 1:** Setup the environment and set the parameters
+***
+
+# Evolving an ESN for chaotic time-series prediction
+
+In this first tutorial, we will evolve a basic _Echo State Network_ (ESN) to predict data one time-step into the future given the _Santa Fe laser time-series_ prediction data set. 
+
+General information about ESNs can be found on Jaeger's scholarpedia page [here](http://www.scholarpedia.org/article/Echo_state_network). A useful practical guide to create and training ESNs can be found [here.](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf)
+
+The example task we will look at is the Santa Fe time-series Competition Data (dataset A) which can be found in MATLABs Deep learning Toolbox [sample data sets](https://uk.mathworks.com/help/deeplearning/gs/deep-learning-toolbox-sample-data-sets.html).
+
+
+***
+
+## Step 1: Setup the environment 
 - Add the repository to the Matlab path.
 - Open the script CHARC-Framework/Evolve to Task/**EvolveSubstrateToTask.m** 
 
-When implementing a basic ESN we use the Reservoir of reservoirs (RoR) architecture. Details about RoR can be found in Tutorial $. To set the type of reservoir, change "config.resType" to the string 'RoR'. The most basic RoR (consisting of only one reservoir) implements an ESN. To implement an ESN set "maxMajorUnits=1", then decide the size of the network, say 25 neurons, using "config.maxMinorUnits = 25;":
+***
 
-_%% Setup_
-_% type of network to evolve_
-_config.resType = 'RoR';                     % Using the Reservoir of reservoirs (RoR) architecture_
-_config.maxMinorUnits = 25;                  % num of nodes in subreservoirs_
-_config.maxMajorUnits = 1;                   % num of subreservoirs. For basic ESN this should be 1._
-_config = selectReservoirType(config);       % get correct functions for type of reservoir_
-_config.nsga2 = 0;                           % set to 1 if using the NSGA-II algorithm_
+## Step 2: Setup the reservoir
+When implementing a basic ESN we use the Reservoir of reservoirs (RoR) architecture. More details about RoR can be found in Tutorial $. 
 
-Next, set specific details for the network. In this example, we are only interested in: applying leaky neurons (config.leakOn) 
-
-_%% Network details_
-_config.leakOn = 0;                          % add leak states_
-_config.AddInputStates = 0;                  % concat the input to the reservoir states, i.e. used by the readout_
-_config.regParam = 10e-5;                    % training regulariser. Reduces magnitude of output weights_
-_config.sparseInputWeights = 0;              % define a sparse input layer_
-_config.restricedWeight = 0;                 % restrict weights between [0.2 0.4. 0.6 0.8 1]_
-_config.evolvedOutputStates = 0;             % sub-sample the reservoir states to produce output (is evolved)_
-_config.evolveOutputWeights = 0;             % evolve readout rather than train_
+To set the type of reservoir we want to use, change "config.resType" to the string 'RoR'. The most basic RoR (consisting of only one reservoir) implements an basic ESN. To implement the ESN, set "maxMajorUnits=1" then decide the size of the network. For example, say 25 neurons, using "config.maxMinorUnits = 25":
 
 
+`config.resType = 'RoR';                     % type of network to evolve`
 
-_%% Evolutionary parameters_
-_config.numTests = 1;                        % num of runs_
-_config.popSize = 100;                       % large pop better_
-_config.totalGens = 2000;                    % num of gens_
-_config.mutRate = 0.1;                       % mutation rate_
-_config.deme_percent = 0.2;                  % speciation percentage_
-_config.deme = round(config.popSize*config.deme_percent);_
-_config.recRate = 0.5;                       % recombination rate_
+`config.maxMinorUnits = 25;                  % num of nodes in subreservoirs`
 
-_%% Task parameters_
-_config.dataSet = 'autoencoder';                 % Task to evolve for_
-_[config.trainInputSequence,config.trainOutputSequence,config.valInputSequence,config.valOutputSequence,..._
-    _config.testInputSequence,config.testOutputSequence,config.nForgetPoints,config.errType,config.queueType] = selectDataset(config.dataSet);_
+`config.maxMajorUnits = 1;                   % num of subreservoirs. For basic ESN this should be 1.`
 
-_[config,figure3,figure4] = getDataSetInfo(config);_
+`config = selectReservoirType(config);       % get correct functions for type of reservoir`
 
-_%% general params_
-_config.genPrint = 10;                       % gens to display achive and database_
-_config.startTime = datestr(now, 'HH:MM:SS');_
-_figure1 =figure;_
-_config.saveGen = 1000;                        % save at gen = saveGen_
-_config.parallel = 1;                        % use parallel toolbox_
-_config.multiOffspring = 0;                  % multiple tournament selection and offspring in one cycle_
-_config.numSyncOffspring = config.deme;      % length of cycle/synchronisation step_
-_config.use_metric =[1 1 0];                 % metrics to use = [KR GR LE]_
-_config.record_metrics = 0;_
+`config.nsga2 = 0;                           % set to 1 if using the NSGA-II algorithm`
+
+
+The function `selectReservoirType()` collects and casts the relevant functions that will be needed to run the script. We don't need to worry about this at the moment as these are already defined for us. 
+
+The last parameter here (`config.nsga2`) is linked to a different evolutionary algorithm which will be discussed in Tutorial $.
+
+***
+
+## Step 3: Define our reservoir
+
+Next, we will set specific details for our network. In this example, we will implement an ESN with leaky neurons (LI-ESN) -- details on leaky ESNs can be found in the [practical guide to ESNs](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf) and [Jaeger's paper.](https://www.sciencedirect.com/science/article/pii/S089360800700041X) )
+
+
+`config.leakOn = 1;                           % add leak states`
+
+`config.AddInputStates = 1;                   % concat the input to the reservoir states, i.e. used by the readout`
+
+`config.regParam = 10e-5;                     % training regulariser. Reduces magnitude of output weights`
+
+`config.sparseInputWeights = 0;               % define a sparse input layer`
+
+`config.restricedWeight = 0;                  % restrict weights between [0.2 0.4. 0.6 0.8 1]`
+
+`config.evolvedOutputStates = 0;              % sub-sample the reservoir states to produce output (is evolved)`
+
+`config.evolveOutputWeights = 0;              % evolve readout rather than train`
+
+The first parameter `config.leakOn` sets up our LI-ESN. The next parameter `config.AddInputStates` concatenates the inputs to the reservoir states, i.e. they are supplied and trained upon at the readout layer. This often improves performance as the readout has access to the original input data.
+
+The default training algorithm used in all my work is ridge regression with _Tikhonov regularization_. The parameter `config.regParam` relates to the default regularisation coefficient (Beta) used in the training process. A sufficiently low value will reduce the magnitude of the outputweights, thus reducing over-fitting of the weights.
+
+> Extra notes: During the validation step, Beta is actually cycled through values with different orders of magnitude and the best Beta is applied. This often makes `config.regParam` redundant.
+
+The rest of the parameters can all be set to zero as they will not be used in this tutorial. However, little descriptions of each are given for those interested.
+
+***
+
+## Step 4: Set the parameters for the Microbial Genetic Algorithm (M-GA)
+
+The genetic algorithm used in this script is the Microbial GA. Details on the M-GA can be found in Harvey's [paper](http://users.sussex.ac.uk/~inmanh/MicrobialGA_ECAL2009.pdf). The M-GA is a powerful and simple _steady-state_ genetic algorithm that provides Elitism for free and speciation through the _deme_ parameter. It also works really well for distributed, asynchronous applications.
+
+It works using horizontal gene transfer where the weakest indivduals are not wiped from the population each generation, instead they are "infected" taking on the genetic makeup of the fitter indivduals.
+
+The following parameters define basic 
+
+`config.numTests = 1;                        % num of runs`
+
+`config.popSize = 100;                       % large pop better`
+
+`config.totalGens = 2000;                    % num of gens`
+
+`config.mutRate = 0.1;                       % mutation rate`
+
+`config.deme_percent = 0.2;                  % speciation percentage`
+
+`config.deme = round(config.popSize*config.deme_percent);`
+
+`config.recRate = 0.5;                       % recombination rate`
+
+***
+
+%% Task parameters_
+config.dataSet = 'autoencoder';                 % Task to evolve for
+[config.trainInputSequence,config.trainOutputSequence,config.valInputSequence,config.valOutputSequence,...
+    config.testInputSequence,config.testOutputSequence,config.nForgetPoints,config.errType,config.queueType] = selectDataset(config.dataSet);
+
+[config,figure3,figure4] = getDataSetInfo(config);
+
+***
+
+%% general params
+config.genPrint = 10;                       % gens to display achive and database
+config.startTime = datestr(now, 'HH:MM:SS');
+figure1 =figure;
+config.saveGen = 1000;                        % save at gen = saveGen
+config.parallel = 1;                        % use parallel toolbox
+config.multiOffspring = 0;                  % multiple tournament selection and offspring in one cycle
+config.numSyncOffspring = config.deme;      % length of cycle/synchronisation step
+config.use_metric =[1 1 0];                 % metrics to use = [KR GR LE]
+config.record_metrics = 0;
