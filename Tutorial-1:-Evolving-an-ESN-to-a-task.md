@@ -5,7 +5,7 @@
 
 In this first tutorial, we will evolve a basic _Echo State Network_ (ESN) to predict data one time-step into the future given the _Santa Fe laser time-series_ prediction data set. 
 
-General information about ESNs can be found on Jaeger's scholarpedia page [here](http://www.scholarpedia.org/article/Echo_state_network). A useful practical guide to creating and training ESNs can be found [here.](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf)
+General information about ESNs can be found on Jaeger's Scholarpedia page [here](http://www.scholarpedia.org/article/Echo_state_network). A useful practical guide to creating and training ESNs can be found [here.](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf)
 
 The example task we will look at is the Santa Fe time-series Competition Data (dataset A) which can be found in MATLABs Deep learning Toolbox [sample data sets](https://uk.mathworks.com/help/deeplearning/gs/deep-learning-toolbox-sample-data-sets.html).
 
@@ -199,7 +199,9 @@ Then, it will run through the generations until it reaches 1000 gens:
 </p>
 <br>
 
+And that's it!
 
+Next, we will look into a bit more detail about how it works. This will then help us to design new reservoirs and use them with M-GA... 
 
 ***
 
