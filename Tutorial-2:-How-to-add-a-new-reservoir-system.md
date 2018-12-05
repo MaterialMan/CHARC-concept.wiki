@@ -5,6 +5,6 @@ First, we will look at the function `selectReservoirType()`
 
 <br><br>
 <p align="center"> 
-<img src="selectRes.png">
+<img src="selectRes.PNG">
 </p>
 <br>
