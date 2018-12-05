@@ -21,7 +21,11 @@ The example task we will look at is the Santa Fe time-series Competition Data (d
 - Add the repository to the Matlab path.
 - Open the script CHARC-Framework/Evolve to Task/**EvolveSubstrateToTask.m** 
 
-[[AddtoPath.PNG]]
+<br><br>
+<p align="center"> 
+<img src="AddtoPath.PNG">
+</p>
+<br><br>
 
 ***
 
