@@ -174,13 +174,14 @@ There are a number of general parameters that can be modified. These include: vi
 
 ## Step 7: Run the code
 
-Now we are all setup, let's run the code!
+Now we are set up, let's run the code!
+
 
 First, it will evaluate the initial population. 
 
 <br>
 <p align="center"> 
-<img src="laser_popEval.PNG" width="500">
+<img src="laser_popEval.PNG" width="700">
 </p>
 <br>
 
@@ -188,13 +189,13 @@ Then, it will run through the generations until it reaches 1000 gens:
 
 <br>
 <p align="center"> 
-<img src="laser_100gens.PNG" width="500">
+<img src="laser_100gens.PNG" width="700">
 </p>
 <br>
 
 <br>
 <p align="center"> 
-<img src="laser_1000gens.PNG" width="500">
+<img src="laser_1000gens.PNG" width="700">
 </p>
 <br>
 
