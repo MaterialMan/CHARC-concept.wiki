@@ -3,4 +3,8 @@ In this tutorial, I will show how some the code used in [Tutorial 1](https://git
 
 First, we will look at the function `selectReservoirType()`
 
-
+<br><br>
+<p align="center"> 
+<img src="selectRes.png">
+</p>
+<br>
