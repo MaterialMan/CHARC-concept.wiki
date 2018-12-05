@@ -201,5 +201,7 @@ Then, it will run through the generations until it reaches 1000 gens:
 
 And that's it!
 
+Next, we will look into a bit more detail about how it works. This will then help us to design new reservoirs and use them with M-GA... 
+
 ***
 
