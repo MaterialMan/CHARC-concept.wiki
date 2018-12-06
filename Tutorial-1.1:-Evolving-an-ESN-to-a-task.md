@@ -113,7 +113,7 @@ config.deme = round(config.popSize*config.deme_percent);
 config.recRate = 0.5;                       % recombination rate
 ~~~~
 
-These can be modified and experimented with, however, in general, I have found this set to be a good basis to start from. As with all GA's, you will want to find a good compromise between recombination (similar to crossover) and mutation. A big population will also work better with the deme paramter, providing bigger subpopulations.
+These can be modified and experimented with, however, in general, I have found this set to be a good basis to start from. As with all GA's, you will want to find a good compromise between recombination (similar to crossover) and mutation. A big population will also work better with the deme parameter, providing bigger subpopulations.
 
 ***
 
@@ -202,7 +202,7 @@ Because we are using the RoR architecture, the genotype structure may look a lit
 
 ### Plot error vs spectral radius 
 
-As an example of what we can do, let's plot the test set error of the population versus spectral radius. It is importnat to mention at this moment that the spectral radius (SR) is actually simplified in this code just to represent the internal weight **W** scaling parameter and is not the same as the absolute maximum eigenvector of the internal weight matrix, which is commonly used.
+As an example of what we can do, let's plot the test set error of the population versus spectral radius. It is important to mention at this moment that the spectral radius (SR) is actually simplified in this code just to represent the internal weight **W** scaling parameter and is not the same as the absolute maximum eigenvector of the internal weight matrix, which is commonly used.
 
 ~~~~
 esn = [genotype.esnMinor];  %group ESNs together
@@ -219,7 +219,7 @@ ylabel('Spectral Radius')
 
 <br>
 <p align="center"> 
-<img src="plot_laser_SR_testError.PNG" width="1000">
+<img src="plot_laser_SR_testError.PNG" width="600">
 </p>
 <br>
 
@@ -237,7 +237,7 @@ scatter(x,y,40,c,'filled')
 
 <br>
 <p align="center"> 
-<img src="laser_ISvsSRvstestError.PNG" width="1000">
+<img src="laser_ISvsSRvstestError.PNG" width="600">
 </p>
 <br>
 
@@ -252,11 +252,11 @@ scatter(x,y,40,c,'filled')
 
 <br>
 <p align="center"> 
-<img src="laser_testErrorvsSRvsIS.PNG" width="1000">
+<img src="laser_testErrorvsSRvsIS.PNG" width="600">
 </p>
 <br>
 
-Now we see that lowest errors appear to be around a SR of 1.8 and an IS of -0.6. In this example, it is a little hard to see the trend because the size of the ESN is quite small. Typically, when the network size increases it gets a little easier.
+Now we see that lowest errors appear to be around an SR of 1.8 and an IS of -0.6. In this example, it is a little hard to see the trend because the size of the ESN is quite small. Typically, when the network size increases it gets a little easier.
 
 As I mentioned, it can be quite difficult to find exact trends. Here is another example of what you could do. First, get the mean internal weight and multiply this by the spectral radius -- this will then provide the mean weight of the network. 
 
@@ -279,11 +279,11 @@ colormap(colorcube)
 colorbar
 ~~~~
 
-When we plot this in relation to test error and input scaling, we see a cluster for the lowest errors with IS around -0.6 and a mean weight around 0.03 to 0.035.
+When we plot this in relation to test error and input scaling, we see a cluster for the lowest errors with IS around -0.6 and a mean weight of around 0.03 to 0.035.
 
 <br>
 <p align="center"> 
-<img src="laser_meanWvsTestErrorvsIS.PNG" width="1000">
+<img src="laser_meanWvsTestErrorvsIS.PNG" width="600">
 </p>
 <br>
 
@@ -291,7 +291,7 @@ When we plot this in relation to test error and input scaling, we see a cluster 
 
 ## Next tutorial....
 
-Next, we will look at how to evolve the Reservoir of reservoirs (RoR) architecture and the other heiarchical reservoirs to a task.
+Next, we will look at how to evolve the Reservoir of reservoirs (RoR) architecture and the other hierarchical reservoirs to a task.
 
 ***
 
