@@ -219,7 +219,7 @@ ylabel('Spectral Radius')
 
 <br>
 <p align="center"> 
-<img src="plot_laser_SR_testError.PNG" width="600">
+<img src="plot_laser_SR_testError.PNG" width="450">
 </p>
 <br>
 
@@ -237,7 +237,7 @@ scatter(x,y,40,c,'filled')
 
 <br>
 <p align="center"> 
-<img src="laser_ISvsSRvstestError.PNG" width="600">
+<img src="laser_ISvsSRvstestError.PNG" width="450">
 </p>
 <br>
 
@@ -252,7 +252,7 @@ scatter(x,y,40,c,'filled')
 
 <br>
 <p align="center"> 
-<img src="laser_testErrorvsSRvsIS.PNG" width="600">
+<img src="laser_testErrorvsSRvsIS.PNG" width="450">
 </p>
 <br>
 
@@ -283,7 +283,7 @@ When we plot this in relation to test error and input scaling, we see a cluster 
 
 <br>
 <p align="center"> 
-<img src="laser_meanWvsTestErrorvsIS.PNG" width="600">
+<img src="laser_meanWvsTestErrorvsIS.PNG" width="450">
 </p>
 <br>
 
