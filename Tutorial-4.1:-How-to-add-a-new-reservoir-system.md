@@ -13,7 +13,7 @@ The four function handles that are always needed are:
 
 None of the evolutionary algorithms used in this repository will work if any of these are missing.
 
-The last parameter seen in some of these case statements is `config.hierarchy`. This is set to '1' if the reservoir system being evolved has a heiarchical structure. Only the neural network reservoirs currently have this architecture type, e.g. RoR, ensemble, deepESN (pipeline) and ELM.
+The last parameter seen in some of these case statements is `config.hierarchy`. This is set to '1' if the reservoir system being evolved has a hierarchical structure. Only the neural network-based reservoirs currently have this architecture type, e.g. RoR, ensemble, deepESN (pipeline) and ELM.
 
 To add a new reservoir system, we need to create a new case statement and create the accompanying functions. Here are some examples:
 <br>
