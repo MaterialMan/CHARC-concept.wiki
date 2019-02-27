@@ -1,5 +1,5 @@
 
-In this tutorial, we will look at how some the code used in [Tutorial 1](https://github.com/MaterialMan/CHARC-Framework/wiki/Tutorial-1:-Evolving-an-ESN-to-a-task) works.
+In this tutorial, we will look at how the code in [Tutorial 1](https://github.com/MaterialMan/CHARC-Framework/wiki/Tutorial-1:-Evolving-an-ESN-to-a-task) works.
 
 ***
 
